@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Hashim Khan | Clinical Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #030712; /* Deepest Professional Black */
+            --secondary-bg: #111827; /* Charcoal Navy */
+            --accent-blue: #38bdf8; /* Medical Tech Blue */
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --card-border: rgba(56, 189, 248, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+
+        body { 
+            background: var(--primary-bg); 
+            color: var(--text-main); 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Moving Mesh Background Effect */
+        .mesh-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.08) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.05) 0, transparent 50%);
+            z-index: -1;
+        }
+
+        nav {
+            padding: 1rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(3, 7, 18, 0.8);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0; z-index: 1000;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo { font-weight: 900; letter-spacing: 3px; color: var(--accent-blue); font-size: 1.2rem; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            margin-left: 2rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            opacity: 0.7;
+        }
+        .nav-links a:hover { opacity: 1; color: var(--accent-blue); }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            padding: 6rem 10%;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        .hero-text h1 { font-size: 4.5rem; line-height: 1; margin-bottom: 1.5rem; font-weight: 900; }
+        .hero-text h1 span { color: var(--accent-blue); text-shadow: 0 0 40px rgba(56, 189, 248, 0.2); }
+        .hero-text p { font-size: 1.1rem; color: var(--text-dim); margin-bottom: 2.5rem; border-left: 4px solid var(--accent-blue); padding-left: 1.5rem; max-width: 600px; }
+
+        /* B&W to Color Image Animation */
+        .profile-img-wrapper {
+            width: 380px;
+            height: 480px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .profile-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) brightness(0.8); /* Starting B&W */
+            transition: 0.8s ease;
+            transform: scale(1.1);
+        }
+
+        .profile-img-wrapper:hover {
+            transform: translateY(-15px) rotateZ(1deg);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.2);
+        }
+
+        .profile-img-wrapper:hover img {
+            filter: grayscale(0%) brightness(1); /* Turns to Color */
+            transform: scale(1);
+        }
+
+        /* Experience Cards */
+        .section-padding { padding: 6rem 10%; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+        .card {
+            background: rgba(17, 24, 39, 0.6);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid var(--card-border);
+            transition: 0.4s;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            background: rgba(56, 189, 248, 0.05);
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .card h3 { color: var(--accent-blue); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+
+        /* Gallery Grid */
+        .gallery-item {
+            height: 350px;
+            border-radius: 24px;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            position: relative;
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover { transform: scale(1.03); }
+
+        .gallery-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(3, 7, 18, 0.9));
+        }
+
+        .gallery-content { position: absolute; bottom: 0; left: 0; padding: 2rem; z-index: 2; }
+
+        /* Buttons */
+        .btn {
+            background: var(--accent-blue);
+            color: #000;
+            padding: 1.2rem 2.5rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 800;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+        }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 0 30px var(--accent-blue); background: #fff; }
+
+        footer { padding: 5rem 10%; background: #010409; border-top: 1px solid var(--card-border); }
+
+        /* Reveal Animation Utility */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 3rem; }
+            .profile-img-wrapper { width: 100%; max-width: 320px; height: 400px; margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="mesh-bg"></div>
+
+<nav>
+    <div class="logo">HASHIM JADOON</div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#experience">Experience</a>
+        <a href="#portfolio">Portfolio</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-text reveal">
+        <div style="color: var(--accent-blue); font-weight: 800; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 1rem;">Clinical Specialist</div>
+        <h1>Muhammad <br><span>Hashim Khan</span></h1>
+        <p>I intend to take up a challenging job with diverse responsibility—one that provides comfort to others, promises international exposure, and demonstrates my ability to work as a vital team member.</p>
+        <a href="#portfolio" class="btn">View Portfolio</a>
+    </div>
+    
+    <div class="image-container reveal" style="transition-delay: 0.3s;">
+        <div class="profile-img-wrapper">
+            <img src="profile.jpeg" alt="Muhammad Hashim Khan">
+        </div>
+    </div>
+</section>
+
+<section class="section-padding reveal" id="experience">
+    <div style="text-align: center; margin-bottom: 4rem;">
+        <h2 style="font-size: 2.5rem;">Clinical Expertise</h2>
+        <div style="width: 50px; height: 4px; background: var(--accent-blue); margin: 15px auto;"></div>
+    </div>
+    
+    <div class="grid">
+        <div class="card">
+            <h3><i class="fas fa-hospital-user"></i> Nursing Practice</h3>
+            <p style="color: white; margin-bottom: 0.5rem;"><strong>Azam Hospital Havelian</strong></p>
+            <ul style="list-style: none; color: var(--text-dim);">
+                <li>• 2023 - 2025 (Senior Role)</li>
+                <li>• 2019 - 2022 (Foundation)</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-microscope"></i> Internship</h3>
+            <p style="color: white; margin-bottom: 0.5rem;"><strong>BBST (DHQ) Hospital</strong></p>
+            <p style="color: var(--text-dim);">6-month intensive clinical rotation focusing on acute healthcare delivery.</p>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-award"></i> Education</h3>
+            <p style="color: white;">• Diploma Anesthesia Tech (2024)</p>
+            <p style="color: white;">• Diploma Health Tech (2023)</p>
+            <p style="color: var(--text-dim); font-size: 0.9rem; margin-top: 10px;">BISE Abbottabad | Pre-Medical</p>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding reveal" id="portfolio">
+    <div style="text-align: center; margin-bottom: 4rem;">
+        <h2 style="font-size: 2.5rem;">Visual Portfolio</h2>
+        <div style="width: 50px; height: 4px; background: var(--accent-blue); margin: 15px auto;"></div>
+    </div>
+    
+    <div class="grid">
+        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1538108197003-5961edab4620?auto=format&fit=crop&q=80&w=800');">
+            <div class="gallery-content">
+                <h4>Medical Systems</h4>
+                <p style="color: var(--accent-blue); font-weight: bold;">Advanced Tech Management</p>
+            </div>
+        </div>
+        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=800');">
+            <div class="gallery-content">
+                <h4>Anesthesia Support</h4>
+                <p style="color: var(--accent-blue); font-weight: bold;">Specialized Clinical Care</p>
+            </div>
+        </div>
+        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=800');">
+            <div class="gallery-content">
+                <h4>Team Leadership</h4>
+                <p style="color: var(--accent-blue); font-weight: bold;">Operational Excellence</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+        <div>
+            <h2 style="color: var(--accent-blue); margin-bottom: 1rem;">Let's Connect</h2>
+            <p><i class="fas fa-envelope"></i> Jadoonh302@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +92 315 5246198</p>
+        </div>
+        <div style="text-align: right;">
+            <p style="color: var(--text-dim);">Village Chamnaka, District Abbottabad</p>
+            <p style="font-size: 0.7rem; opacity: 0.4; margin-top: 10px;">Passport: SJ4135782 | CNIC: 13102-0377578-3</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            if (elementTop < windowHeight - 100) {
+                reveals[i].classList.add("active");
+            }
+        }
+    }
+    window.addEventListener("scroll", reveal);
+    window.onload = reveal;
+</script>
+
+</body>
+</html>
